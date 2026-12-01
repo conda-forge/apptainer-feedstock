@@ -1,5 +1,5 @@
 context:
-  version: "1.5.4"
+  version: "1.5.5"
 
 package:
   name: apptainer
@@ -7,7 +7,7 @@ package:
 
 source:
   - url: https://github.com/apptainer/apptainer/releases/download/v${{ version }}/apptainer-${{ version }}.tar.gz
-    sha256: ec1f51e696ba384f90bc7ab2c7a438fee70da98763d001b8f3175d14a91cfcf6
+    sha256: d61347c9e554954ae662f40077a163d2af6422e65bbd254797606a8a36cf31c6
     target_directory: src/github.com/apptainer/apptainer
     patches:
       - patches/0003-Use-external-CNI.patch
@@ -26,18 +26,14 @@ requirements:
     - ${{ compiler('cxx') }}
     - ${{ compiler('cgo') }}
     - make
-    - pkg-config
-    - go-dep
+    - pkgconf
     - sed
   host:
-    - libuuid
-    - libarchive
     - libseccomp
-    - openssl
   run:
-    # CNI version from singularity/Gopkg.lock
     - cni-plugins >=0.7.4
-    - if: x86_64
+    # gocryptfs is not built for ppc64le
+    - if: not ppc64le
       then:
         - gocryptfs
     - squashfs-tools
@@ -50,8 +46,6 @@ tests:
   - script:
       - apptainer --help
       - singularity --help
-      # disable these tests to ensure verbosity problem isn't from here (ngam)
-      - apptainer --version
       # Ensure the version is set correctly
       - apptainer --version | grep ${{ version }}
       - singularity --version | grep ${{ version }}
@@ -64,7 +58,10 @@ tests:
 about:
   homepage: https://apptainer.org/
   license: BSD-3-Clause
-  license_file: src/github.com/apptainer/apptainer/LICENSE.md
+  license_file:
+    - src/github.com/apptainer/apptainer/LICENSE.md
+    - src/github.com/apptainer/apptainer/LICENSE_DEPENDENCIES.md
+    - src/github.com/apptainer/apptainer/LICENSE_THIRD_PARTY.md
   summary: 'Apptainer: Application containers for Linux'
   description: |
     Apptainer/Singularity is the most widely used container system for HPC. It

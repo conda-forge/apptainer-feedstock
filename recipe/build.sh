@@ -1,12 +1,6 @@
 #!/bin/bash
 set -xeuf
 
-# Workaround for travis permissions errors which end up creating very verbose log output
-if [[ $(uname -m) == "ppc64le" ]]; then
-    export GOPATH=${TMPDIR:-/tmp}/gopath
-    mkdir -p "${GOPATH}"
-fi
-
 pushd src/github.com/apptainer/${PKG_NAME}
 
 # The "starter" binary inherits the stack from "singularity" meaning FORTIFY_SOURCE cannot be used
