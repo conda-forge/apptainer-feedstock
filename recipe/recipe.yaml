@@ -26,18 +26,14 @@ requirements:
     - ${{ compiler('cxx') }}
     - ${{ compiler('cgo') }}
     - make
-    - pkg-config
-    - go-dep
+    - pkgconf
     - sed
   host:
-    - libuuid
-    - libarchive
     - libseccomp
-    - openssl
   run:
-    # CNI version from singularity/Gopkg.lock
     - cni-plugins >=0.7.4
-    - if: x86_64
+    # gocryptfs is not built for ppc64le
+    - if: not ppc64le
       then:
         - gocryptfs
     - squashfs-tools
@@ -50,8 +46,6 @@ tests:
   - script:
       - apptainer --help
       - singularity --help
-      # disable these tests to ensure verbosity problem isn't from here (ngam)
-      - apptainer --version
       # Ensure the version is set correctly
       - apptainer --version | grep ${{ version }}
       - singularity --version | grep ${{ version }}
@@ -64,7 +58,10 @@ tests:
 about:
   homepage: https://apptainer.org/
   license: BSD-3-Clause
-  license_file: src/github.com/apptainer/apptainer/LICENSE.md
+  license_file:
+    - src/github.com/apptainer/apptainer/LICENSE.md
+    - src/github.com/apptainer/apptainer/LICENSE_DEPENDENCIES.md
+    - src/github.com/apptainer/apptainer/LICENSE_THIRD_PARTY.md
   summary: 'Apptainer: Application containers for Linux'
   description: |
     Apptainer/Singularity is the most widely used container system for HPC. It
