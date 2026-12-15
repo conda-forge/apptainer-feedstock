@@ -1,5 +1,5 @@
 context:
-  version: "1.6.0"
+  version: "1.6.1"
 
 package:
   name: apptainer
@@ -7,7 +7,7 @@ package:
 
 source:
   - url: https://github.com/apptainer/apptainer/releases/download/v${{ version }}/apptainer-${{ version }}.tar.gz
-    sha256: 1d3d1206179fbb2b84b9c0a473a51ffd6fd7826fcfaa76a11a97ef2a209fee98
+    sha256: 93f6ac63d59ab68ec618b857c38be8faf7e12d857c1129c40e01661fa39ba8b9
     target_directory: src/github.com/apptainer/apptainer
     patches:
       - patches/0003-Use-external-CNI.patch
